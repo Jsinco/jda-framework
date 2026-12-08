@@ -1,7 +1,7 @@
 package dev.jsinco.discord.framework.console.commands;
 
 import dev.jsinco.discord.framework.console.ConsoleCommand;
-import dev.jsinco.discord.framework.FrameWork;
+import dev.jsinco.discord.framework.Framework;
 import dev.jsinco.discord.framework.logging.FrameWorkLogger;
 import dev.jsinco.discord.framework.scheduling.ScheduleManager;
 import dev.jsinco.discord.framework.scheduling.Tickable;
@@ -18,7 +18,7 @@ public class StopCommand implements ConsoleCommand {
         for (Tickable tickable : ScheduleManager.getInstance().getScheduledTasks()) {
             tickable.run();
         }
-        FrameWork.getJda().shutdownNow();
+        Framework.getJda().shutdownNow();
         System.exit(0);
     }
 }

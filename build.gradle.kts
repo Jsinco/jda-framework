@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "dev.jsinco.discord"
-version = "1.8"
+version = "1.9"
 
 repositories {
     mavenCentral()
@@ -12,15 +12,13 @@ repositories {
 }
 
 dependencies {
-    compileOnly("net.dv8tion:JDA:5.0.0-beta.24") {
-        exclude("org.slf4j", "slf4j-api")
-    }
+    compileOnly("net.dv8tion:JDA:6.7.0")
     compileOnly("club.minnced:discord-webhooks:0.8.4") {
         exclude("org.slf4j", "slf4j-api")
     }
     // Logger
     compileOnly("org.apache.logging.log4j:log4j-core:2.24.1")
-    compileOnly("org.apache.logging.log4j:log4j-slf4j-impl:2.24.1")
+    compileOnly("org.apache.logging.log4j:log4j-slf4j2-impl:2.24.1")
     compileOnly("org.apache.logging.log4j:log4j-api:2.24.1")
 
     // Jetbrains Annotations
@@ -43,36 +41,35 @@ tasks.withType<JavaCompile>().configureEach {
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
 }
 
 publishing {
-    val user = System.getenv("repo_username")
-    val pass = System.getenv("repo_secret")
-
     repositories {
-        if (user != null && pass != null) {
-            maven {
-                name = "jsinco-repo"
-                url = uri("https://repo.jsinco.dev/releases")
-                credentials(PasswordCredentials::class) {
-                    username = user
-                    password = pass
-                }
-                authentication {
-                    create<BasicAuthentication>("basic")
-                }
+        maven {
+            name = "jsinco-repo"
+            url = uri("https://repo.jsinco.dev/releases")
+            credentials(PasswordCredentials::class) {
+                username = providers.environmentVariable("REPO_USERNAME").orNull
+                password = providers.environmentVariable("REPO_SECRET").orNull
+            }
+            authentication {
+                create<BasicAuthentication>("basic")
             }
         }
     }
 
     publications {
-        if (user != null && pass != null) {
-            create<MavenPublication>("maven") {
-                groupId = project.group.toString()
-                artifactId = "jda-framework"
-                version = project.version.toString()
-                from(components["java"])
-            }
+        create<MavenPublication>("maven") {
+            from(components["java"])
+        }
+    }
+}
+
+tasks.withType<PublishToMavenRepository>().configureEach {
+    doFirst {
+        check(!System.getenv("REPO_USERNAME").isNullOrBlank() && !System.getenv("REPO_SECRET").isNullOrBlank()) {
+            "Publishing requires REPO_USERNAME and REPO_SECRET."
         }
     }
 }

@@ -1,6 +1,6 @@
 package dev.jsinco.discord.framework.settings;
 
-import dev.jsinco.discord.framework.FrameWork;
+import dev.jsinco.discord.framework.Framework;
 import eu.okaeri.configs.ConfigManager;
 import eu.okaeri.configs.OkaeriConfig;
 import eu.okaeri.configs.configurer.Configurer;
@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 public abstract class AbstractOkaeriConfig extends OkaeriConfig {
 
-    public static final Path dataFolderPath = FrameWork.getDataFolderPath();
+    public static final Path dataFolderPath = Framework.getDataFolderPath();
 
 
     public static <T extends AbstractOkaeriConfig> T createConfig(Class<T> configClass) {

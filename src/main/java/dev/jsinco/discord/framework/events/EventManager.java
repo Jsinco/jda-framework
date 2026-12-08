@@ -1,7 +1,6 @@
 package dev.jsinco.discord.framework.events;
 
-import dev.jsinco.discord.framework.FrameWork;
-import dev.jsinco.discord.framework.logging.FrameWorkLogger;
+import dev.jsinco.discord.framework.Framework;
 import lombok.Getter;
 
 import java.util.*;
@@ -27,13 +26,13 @@ public final class EventManager {
      * @param listenerModule The listener module to register.
      */
     public static void registerEvents(ListenerModule listenerModule) {
-        FrameWork.getJda().addEventListener(listenerModule);
+        Framework.getJda().addEventListener(listenerModule);
         listeners.get(ListenerModuleState.ACTIVE).add(listenerModule);
         listeners.get(ListenerModuleState.INACTIVE).remove(listenerModule);
     }
 
     public static void unregisterEvents(ListenerModule listenerModule) {
-        FrameWork.getJda().removeEventListener(listenerModule);
+        Framework.getJda().removeEventListener(listenerModule);
         listeners.get(ListenerModuleState.ACTIVE).remove(listenerModule);
         listeners.get(ListenerModuleState.INACTIVE).add(listenerModule);
     }

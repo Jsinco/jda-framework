@@ -1,7 +1,6 @@
 package dev.jsinco.discord.framework.scheduling;
 
-import dev.jsinco.discord.framework.FrameWork;
-import dev.jsinco.discord.framework.logging.FrameWorkLogger;
+import dev.jsinco.discord.framework.Framework;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -23,7 +22,7 @@ public class ScheduleManager extends Timer {
     private final List<Tickable> scheduledTasks = new ArrayList<>();
 
     private ScheduleManager() {
-        super(FrameWork.getCaller().getSimpleName().toLowerCase() + "-scheduler");
+        super(Framework.getCaller().getSimpleName().toLowerCase() + "-scheduler");
     }
 
 

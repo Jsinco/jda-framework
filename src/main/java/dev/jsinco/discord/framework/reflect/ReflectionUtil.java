@@ -1,6 +1,6 @@
 package dev.jsinco.discord.framework.reflect;
 
-import dev.jsinco.discord.framework.FrameWork;
+import dev.jsinco.discord.framework.Framework;
 import org.jetbrains.annotations.Nullable;
 
 import java.net.URL;
@@ -16,7 +16,7 @@ import java.util.Set;
 public class ReflectionUtil {
 
     public static Set<Class<?>> getAllClassesFor(Class<?>... classes) {
-        CodeSource codeSource = FrameWork.getCaller().getProtectionDomain().getCodeSource();
+        CodeSource codeSource = Framework.getCaller().getProtectionDomain().getCodeSource();
         if (codeSource != null) {
             URL location = codeSource.getLocation();
             if (location.toString().endsWith(".jar")) {

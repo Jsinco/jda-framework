@@ -38,7 +38,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * @since 1.0
  * @author Jonah
  */
-public final class FrameWork {
+public final class Framework {
 
     @Getter private static JDA jda;
     @Getter private static Class<?> caller;
@@ -61,8 +61,8 @@ public final class FrameWork {
 
 
     public static void start(Class<?> caller, Path dataFolderPath, String botTokenArgName, boolean configureLogging) {
-        FrameWork.caller = caller;
-        FrameWork.dataFolderPath = dataFolderPath;
+        Framework.caller = caller;
+        Framework.dataFolderPath = dataFolderPath;
         System.out.println("Starting " + caller.getCanonicalName());
 
         String botToken = System.getProperty(botTokenArgName);

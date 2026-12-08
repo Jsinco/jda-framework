@@ -1,22 +1,20 @@
 package dev.jsinco.discord.framework.commands;
 
-import dev.jsinco.discord.framework.commands.embedded.AddEventListenerEmbeddedCommand;
-import dev.jsinco.discord.framework.commands.embedded.RemoveEventListenerEmbeddedCommand;
 import dev.jsinco.discord.framework.logging.FrameWorkLogger;
-import dev.jsinco.discord.framework.FrameWork;
+import dev.jsinco.discord.framework.Framework;
 import dev.jsinco.discord.framework.scheduling.Tickable;
 import dev.jsinco.discord.framework.settings.Settings;
 import dev.jsinco.discord.framework.util.DNI;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.JDA;
+import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.buttons.Button;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.emoji.Emoji;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.component.ButtonInteractionEvent;
 import net.dv8tion.jda.api.hooks.SubscribeEvent;
 import net.dv8tion.jda.api.interactions.commands.build.OptionData;
-import net.dv8tion.jda.api.interactions.components.buttons.Button;
-import net.dv8tion.jda.api.interactions.components.buttons.ButtonStyle;
 import net.dv8tion.jda.api.requests.restaction.CommandCreateAction;
 import org.jetbrains.annotations.Nullable;
 
@@ -51,7 +49,7 @@ public class CommandManager extends Tickable {
 
 
     public static void registerCommand(CommandModule commandModule) {
-        JDA discordApp = FrameWork.getJda();
+        JDA discordApp = Framework.getJda();
 
         if (commandModule.getCommandInfo() == null) {
             FrameWorkLogger.error("CommandModule must have a DiscordCommand annotation! Skipping registration for: " + commandModule.getClass().getName());
@@ -70,7 +68,7 @@ public class CommandManager extends Tickable {
     }
 
     private static void upsertCommand(String name, String desc, List<OptionData> options, @Nullable Guild guild) {
-        JDA discordApp = FrameWork.getJda();
+        JDA discordApp = Framework.getJda();
         CommandCreateAction action = guild == null ? discordApp.upsertCommand(name, desc) : guild.upsertCommand(name, desc);
         action.addOptions(options);
         action.queue();
@@ -135,22 +133,16 @@ public class CommandManager extends Tickable {
                     .setColor(Color.PINK);
         }
 
-        if (!event.isAcknowledged()) {
-            event.replyEmbeds(embedBuilder.build()).addActionRow(
-                    Button.of(ButtonStyle.PRIMARY, "commandmanager-show-errors", "Show Exceptions?", Emoji.fromUnicode("U+1F6A6"))
-            ).queue();
-        } else {
-            event.getHook().sendMessageEmbeds(embedBuilder.build()).addActionRow(
-                    Button.of(ButtonStyle.PRIMARY, "commandmanager-show-errors", "Show Exceptions?", Emoji.fromUnicode("U+1F6A6"))
-            ).queue();
-        }
+        Button toggle = Button.primary("commandmanager-show-errors", "Show Exceptions?")
+                .withEmoji(Emoji.fromUnicode("U+1F6A6"));
+        event.replyEmbeds(embedBuilder.build()).addComponents(ActionRow.of(toggle)).queue();
     }
 
 
     private static String getMdFormattedStackTrace(Throwable throwable) {
         StringBuilder builder = new StringBuilder();
         for (StackTraceElement element : throwable.getStackTrace()) {
-            if (element.getClassName().startsWith(FrameWork.getCaller().getPackageName()) || element.getClassName().startsWith("dev.jsinco.discord.framework")) {
+            if (element.getClassName().startsWith(Framework.getCaller().getPackageName()) || element.getClassName().startsWith("dev.jsinco.discord.framework")) {
                 builder.append('[').append(element).append(']').append('(').append(getGithubFileUrlFromStackElement(element)).append(')').append("\n");
             } else {
                 builder.append(element).append("\n");

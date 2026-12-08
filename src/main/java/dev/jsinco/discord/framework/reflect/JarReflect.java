@@ -2,7 +2,7 @@ package dev.jsinco.discord.framework.reflect;
 
 import com.google.common.reflect.ClassPath;
 import dev.jsinco.discord.framework.util.DNI;
-import dev.jsinco.discord.framework.FrameWork;
+import dev.jsinco.discord.framework.Framework;
 import dev.jsinco.discord.framework.logging.FrameWorkLogger;
 import org.jetbrains.annotations.Nullable;
 
@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 public class JarReflect {
 
-    public static final String BASE_PACKAGE = FrameWork.getCaller().getPackageName();
+    public static final String BASE_PACKAGE = Framework.getCaller().getPackageName();
 
     public static Set<Class<?>> getAllClassesFor(@Nullable Class<?>... classes) {
         List<String> packages;
@@ -38,7 +38,7 @@ public class JarReflect {
     }
 
     private static Set<Class<?>> findClasses(String packageName, List<Class<?>> classes) throws IOException {
-        ClassLoader classLoader = FrameWork.getCaller().getClassLoader();
+        ClassLoader classLoader = Framework.getCaller().getClassLoader();
 
         Set<Class<?>> foundClasses = ClassPath.from(classLoader)
                 .getTopLevelClasses(packageName)
@@ -76,7 +76,7 @@ public class JarReflect {
 
     private static List<String> getAllPackages(String basePackage) throws IOException {
         List<String> packages = new ArrayList<>();
-        try (JarFile jarFile = new JarFile(FrameWork.getCaller().getProtectionDomain().getCodeSource().getLocation().getPath())) {
+        try (JarFile jarFile = new JarFile(Framework.getCaller().getProtectionDomain().getCodeSource().getLocation().getPath())) {
             Enumeration<JarEntry> entries = jarFile.entries();
 
             while (entries.hasMoreElements()) {
